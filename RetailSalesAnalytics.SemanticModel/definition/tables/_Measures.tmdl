@@ -1,0 +1,389 @@
+table _Measures
+	lineageTag: 7f252352-65b8-53f8-84e0-f0c505621583
+
+	measure 'Total Orders' = COUNTROWS(Sales)
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 0dd65f72-da1a-5b7e-b331-15fad4d3fcb3
+
+	measure 'Units Sold' = SUM(Sales[Quantity])
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 5842955f-d391-57f2-9996-f78c2d1dc225
+
+	measure 'Gross Sales' = SUM(Sales[Gross Sales Amt])
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: e8cba49a-f65c-5ed4-8672-44098fa52ce1
+
+	measure 'Discount Amount' = SUM(Sales[Discount Amt])
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 958e4dca-c76c-513d-9965-54a476f2ba65
+
+	measure 'Net Sales' = SUM(Sales[Net Sales Amt])
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 63adc48b-13c4-5afd-97e0-a1915d73e125
+
+	measure 'Total Cost' = SUM(Sales[Total Cost Amt])
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 16fd4ff2-982b-5d04-9b6e-bbe9d65d835e
+
+	measure 'Total Profit' = SUM(Sales[Profit Amt])
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 247716ac-6057-51da-bb00-35ab6ed1bb6f
+
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Net Sales])
+		formatString: 0.0%
+		displayFolder: 1 Core KPIs
+		lineageTag: 044a7934-5d48-5ca5-8ff8-e4bfff2b0263
+
+	measure 'Avg Order Value' = DIVIDE([Net Sales], [Total Orders])
+		formatString: #,0.00
+		displayFolder: 1 Core KPIs
+		lineageTag: c36c8f79-453c-513f-86b8-f5b071be8b90
+
+	measure 'Avg Profit per Order' = DIVIDE([Total Profit], [Total Orders])
+		formatString: #,0.00
+		displayFolder: 1 Core KPIs
+		lineageTag: 3cd81a9d-1501-509a-8c01-c61d6fb283a8
+
+	measure 'Avg Quantity per Order' = DIVIDE([Units Sold], [Total Orders])
+		formatString: #,0.00
+		displayFolder: 1 Core KPIs
+		lineageTag: 458a7c60-f150-52bd-ace2-58ba9562747f
+
+	measure 'Net Sales % of Total' = DIVIDE([Net Sales], CALCULATE([Net Sales], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 1 Core KPIs
+		lineageTag: 61bffd02-eb80-58fe-8eb6-a9195f2c1772
+
+	measure 'Profit % of Total' = DIVIDE([Total Profit], CALCULATE([Total Profit], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 1 Core KPIs
+		lineageTag: 5b220730-dfb8-567c-a745-651aeafdc558
+
+	measure 'Orders % of Total' = DIVIDE([Total Orders], CALCULATE([Total Orders], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 1 Core KPIs
+		lineageTag: 9438d1c0-0696-54e0-92fe-f8ba523c49ae
+
+	measure 'Unique Customers' = DISTINCTCOUNT(Sales[Customer ID])
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 430c3cfd-c173-55ed-b896-6a9ce5542e4b
+
+	measure 'Net Sales per Customer' = DIVIDE([Net Sales], [Unique Customers])
+		formatString: #,0.00
+		displayFolder: 2 Customers
+		lineageTag: 16fa5e1a-67f1-576b-8553-de846466491c
+
+	measure 'Profit per Customer' = DIVIDE([Total Profit], [Unique Customers])
+		formatString: #,0.00
+		displayFolder: 2 Customers
+		lineageTag: 6de42a38-b910-542c-b8f9-6141f794e2db
+
+	measure 'Avg Customer Age' = AVERAGE(Sales[Age])
+		formatString: #,0.0
+		displayFolder: 2 Customers
+		lineageTag: dd6c91d5-44ff-5027-ae30-f6e68ea27a33
+
+	measure 'Avg Orders per Customer' = DIVIDE([Total Orders], [Unique Customers])
+		formatString: 0.000
+		displayFolder: 2 Customers
+		lineageTag: ee89d925-42f1-5998-ad7c-d899467c964c
+
+	measure 'Discount Rate %' = DIVIDE([Discount Amount], [Gross Sales])
+		formatString: 0.0%
+		displayFolder: 3 Discount
+		lineageTag: 9b8983a4-f641-5d4c-852b-2b3ae29e79df
+
+	measure 'Active Stores' = DISTINCTCOUNT(Sales[Store Name])
+		formatString: #,0
+		displayFolder: 4 Store and Region
+		lineageTag: e065d8cc-24c7-54e6-865e-2c28e62297b1
+
+	measure 'Net Sales per Store' = DIVIDE([Net Sales], [Active Stores])
+		formatString: #,0
+		displayFolder: 4 Store and Region
+		lineageTag: 7fa52c62-ebdd-5917-9227-ad4b2a8818b1
+
+	measure 'Avg Days to Ship' = AVERAGE(Sales[Days To Ship])
+		formatString: #,0.00
+		displayFolder: 5 Delivery
+		lineageTag: 36b6cf7b-a979-5291-bc3f-ae1a342b7abc
+
+	measure 'Shipping Cost' = SUM(Sales[Shipping Cost Amt])
+		formatString: #,0
+		displayFolder: 5 Delivery
+		lineageTag: f854b742-1956-51c0-8c1e-8fd99134799c
+
+	measure 'Avg Shipping Cost' = AVERAGE(Sales[Shipping Cost Amt])
+		formatString: #,0.00
+		displayFolder: 5 Delivery
+		lineageTag: 60877d74-73e1-504d-94af-193d03d05a9b
+
+	measure 'Avg Satisfaction' = AVERAGE(Sales[Customer Satisfaction])
+		formatString: #,0.00
+		displayFolder: 5 Delivery
+		lineageTag: 5a66ecca-c39a-512d-bb7e-9806162717ae
+
+	measure 'Delayed Orders %' = DIVIDE(CALCULATE(COUNTROWS(Sales), Sales[Shipping Speed Tier] = "Delayed (>5 Days)"), [Total Orders])
+		formatString: 0.0%
+		displayFolder: 5 Delivery
+		lineageTag: 92e1062f-0be3-5c84-a63d-f1add3d35076
+
+	measure 'Low Satisfaction Orders' = CALCULATE(COUNTROWS(Sales), Sales[Customer Satisfaction] <= 2)
+		formatString: #,0
+		displayFolder: 5 Delivery
+		lineageTag: 4b04eeab-f154-5c21-943d-2b200d14af5d
+
+	measure 'Low Satisfaction %' = DIVIDE([Low Satisfaction Orders], [Total Orders])
+		formatString: 0.0%
+		displayFolder: 5 Delivery
+		lineageTag: cc89676a-c6f3-5397-8c17-f1a9e8f427c4
+
+	measure 'Returned Orders' = CALCULATE(COUNTROWS(Sales), Sales[Return Flag] = TRUE())
+		formatString: #,0
+		displayFolder: 6 Returns
+		lineageTag: 1ef4781d-a95a-5c44-a963-00587bc18252
+
+	measure 'Return Rate %' = DIVIDE([Returned Orders], [Total Orders])
+		formatString: 0.0%
+		displayFolder: 6 Returns
+		lineageTag: 39dcc606-9475-5e61-8515-9e9bce799f24
+
+	measure 'Returned Sales Value' = CALCULATE([Net Sales], Sales[Return Flag] = TRUE())
+		formatString: #,0
+		displayFolder: 6 Returns
+		lineageTag: 4306f8d6-4b0b-5f5e-ad7f-e603d2b7bf14
+
+	measure 'Return Value %' = DIVIDE([Returned Sales Value], [Net Sales])
+		formatString: 0.0%
+		displayFolder: 6 Returns
+		lineageTag: 24242c82-e7e1-5751-9345-8b3c532d2028
+
+	measure 'Net Sales PY' = CALCULATE([Net Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: #,0
+		displayFolder: 7 Trend
+		lineageTag: 668cc69c-9b8a-5826-8139-d4b82ae6d93b
+
+	measure 'Net Sales YoY %' =
+			VAR py = [Net Sales PY]
+			RETURN IF(ISBLANK(py) || py = 0, BLANK(), DIVIDE([Net Sales] - py, py))
+		formatString: 0.0%
+		displayFolder: 7 Trend
+		lineageTag: 520fba50-09c5-5c0e-88c9-686145579266
+
+	measure 'Latest Year Growth %' =
+			VAR LatestYear = MAXX(ALLSELECTED('Date'[Year]), 'Date'[Year])
+			VAR CurrentSales = CALCULATE([Net Sales], 'Date'[Year] = LatestYear)
+			VAR PriorSales = CALCULATE([Net Sales], 'Date'[Year] = LatestYear - 1)
+			RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)
+		formatString: 0.0%
+		displayFolder: 7 Trend
+		lineageTag: 4f906ac3-1c82-5264-ba7f-b7241b944187
+
+	measure 'Active Sales Days' = DISTINCTCOUNT(Sales[Order Date])
+		formatString: #,0
+		displayFolder: 7 Trend
+		lineageTag: 7755b997-760b-5925-aaa3-6a7496b2effb
+
+	measure 'Avg Daily Sales' = DIVIDE([Net Sales], [Active Sales Days])
+		formatString: #,0
+		displayFolder: 7 Trend
+		lineageTag: ee476774-1684-5545-a333-6ced9a307639
+
+	measure 'Weekend Net Sales' = CALCULATE([Net Sales], 'Date'[Day Type] = "Weekend")
+		formatString: #,0
+		displayFolder: 7 Trend
+		lineageTag: 59133132-9736-508f-93aa-13496af564dc
+
+	measure 'Weekend Sales %' = DIVIDE([Weekend Net Sales], [Net Sales])
+		formatString: 0.0%
+		displayFolder: 7 Trend
+		lineageTag: 3e54dd0c-9959-5c93-8408-514354c6fc9b
+
+	measure 'One-time Customers' = CALCULATE([Unique Customers], 'Customer'[Customer Type] = "One-time Customer")
+		formatString: #,0
+		displayFolder: 8 CLV and Retention
+		lineageTag: 66357d89-f8fd-58bd-8da8-7f9650eb1cf5
+
+	measure 'Repeat Customers' = CALCULATE([Unique Customers], 'Customer'[Customer Type] = "Repeat Customer")
+		formatString: #,0
+		displayFolder: 8 CLV and Retention
+		lineageTag: 6404b731-959b-5f30-b9d2-d1cf6c2f26e0
+
+	measure 'Repeat Customer Rate %' = DIVIDE([Repeat Customers], [Unique Customers])
+		formatString: 0.0%
+		displayFolder: 8 CLV and Retention
+		lineageTag: 677c3676-471d-5ba2-b911-3329e08ef5e8
+
+	measure 'Repeat Customer Sales %' = DIVIDE(CALCULATE([Net Sales], 'Customer'[Customer Type] = "Repeat Customer"), [Net Sales])
+		formatString: 0.0%
+		displayFolder: 8 CLV and Retention
+		lineageTag: aaf03589-4b74-5656-b70d-dd7c544af4e6
+
+	measure 'High Value Customers' = CALCULATE([Unique Customers], 'Customer'[CLV Tier] = "High Value")
+		formatString: #,0
+		displayFolder: 8 CLV and Retention
+		lineageTag: 1120ea4a-8dd4-5b6d-a9c8-046fbb2af2eb
+
+	measure 'High Value Sales %' = DIVIDE(CALCULATE([Net Sales], 'Customer'[CLV Tier] = "High Value"), [Net Sales])
+		formatString: 0.0%
+		displayFolder: 8 CLV and Retention
+		lineageTag: 73d417ec-2bd2-5b9d-aa00-f338aeaaa82b
+
+	measure 'Cost to Sales Ratio %' = DIVIDE([Total Cost], [Net Sales])
+		formatString: 0.0%
+		displayFolder: 9 Cost
+		lineageTag: 4eb75eea-cdcd-5c25-b120-66bfb73835f4
+
+	measure 'Avg Cost per Order' = DIVIDE([Total Cost], [Total Orders])
+		formatString: #,0.00
+		displayFolder: 9 Cost
+		lineageTag: 471e3e0a-916c-548a-978e-17bcfae30e8c
+
+	measure 'Delivered Orders' = CALCULATE(COUNTROWS(Sales), Sales[Order Status] = "Delivered")
+		formatString: #,0
+		displayFolder: 10 Order Status
+		lineageTag: 34e0a383-c425-5a43-b174-62c4e5c31be2
+
+	measure 'Shipped Orders' = CALCULATE(COUNTROWS(Sales), Sales[Order Status] = "Shipped")
+		formatString: #,0
+		displayFolder: 10 Order Status
+		lineageTag: 44c02180-7fd5-5df4-a585-7afe6c87bc6d
+
+	measure 'Pending Orders' = CALCULATE(COUNTROWS(Sales), Sales[Order Status] = "Pending")
+		formatString: #,0
+		displayFolder: 10 Order Status
+		lineageTag: 9f822858-be79-5df2-8d21-054e2b23e691
+
+	measure 'Cancelled Orders' = CALCULATE(COUNTROWS(Sales), Sales[Order Status] = "Cancelled")
+		formatString: #,0
+		displayFolder: 10 Order Status
+		lineageTag: 3ccc839f-0792-593c-b814-7089e223ead3
+
+	measure 'Delivered %' = DIVIDE([Delivered Orders], [Total Orders])
+		formatString: 0.0%
+		displayFolder: 10 Order Status
+		lineageTag: 2b61d883-6a21-59d3-a599-3bf70af24589
+
+	measure 'Cancellation Rate %' = DIVIDE([Cancelled Orders], [Total Orders])
+		formatString: 0.0%
+		displayFolder: 10 Order Status
+		lineageTag: 02ab0276-f52e-5ae5-858d-2d4f00269727
+
+	measure 'Avg Transaction Value' = DIVIDE([Net Sales], [Total Orders])
+		formatString: #,0.00
+		displayFolder: 11 Payment
+		lineageTag: b84232c2-65a3-5a13-82cb-604b6bf09892
+
+	measure 'Payment Methods Used' = DISTINCTCOUNT(Sales[Payment Method])
+		formatString: #,0
+		displayFolder: 11 Payment
+		lineageTag: 38ae68f0-22bc-5c3f-9af3-88e1a6f0f36e
+
+	measure 'Top Payment Method' =
+			VAR TopRow = TOPN(1, VALUES(Sales[Payment Method]), [Total Orders], DESC)
+			RETURN MAXX(TopRow, Sales[Payment Method])
+		displayFolder: 11 Payment
+		lineageTag: 3cb60f39-615d-5c29-81b7-b7514136fbfd
+
+	measure 'High Sales Low Profit Orders' = CALCULATE(COUNTROWS(Sales), Sales[High Sales Low Profit] = TRUE())
+		formatString: #,0
+		displayFolder: 12 Product Quality
+		lineageTag: 1ff8954a-a40c-5b86-8a8d-ab175ca7c39c
+
+	measure 'High Sales Low Profit %' = DIVIDE([High Sales Low Profit Orders], [Total Orders])
+		formatString: 0.0%
+		displayFolder: 12 Product Quality
+		lineageTag: 8e46570f-9c19-55db-865a-2344aff75906
+
+	measure 'Top 10 Products by Net Sales' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Product'[Product Name]), NOT ISBLANK([Net Sales])), [Net Sales], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Net Sales])
+		displayFolder: 13 Top N helpers
+		lineageTag: 2a9ebc69-32fa-5f87-84ba-c10904d30f31
+
+	measure 'Bottom 10 Products by Net Sales' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Product'[Product Name]), NOT ISBLANK([Net Sales])), [Net Sales], , ASC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Net Sales])
+		displayFolder: 13 Top N helpers
+		lineageTag: 4cfd07d6-72cd-53e9-b50b-b6530cb9e3a0
+
+	measure 'Top 10 Products by Returned Orders' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Product'[Product Name]), NOT ISBLANK([Returned Orders])), [Returned Orders], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Returned Orders])
+		displayFolder: 13 Top N helpers
+		lineageTag: 3c2f46d0-4ead-576d-abeb-a0b5e7b4fa71
+
+	measure 'Top 10 Products by Total Cost' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Product'[Product Name]), NOT ISBLANK([Total Cost])), [Total Cost], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Total Cost])
+		displayFolder: 13 Top N helpers
+		lineageTag: fe6e558e-d0f5-57ac-b28d-cbb98e567436
+
+	measure 'Top 10 Products by Avg Shipping Cost' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Product'[Product Name]), NOT ISBLANK([Avg Shipping Cost])), [Avg Shipping Cost], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Avg Shipping Cost])
+		displayFolder: 13 Top N helpers
+		lineageTag: 82f9da7d-f551-5b29-a901-dee66aedf9b5
+
+	measure 'Top 10 Stores by Net Sales' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Store'[Store Name]), NOT ISBLANK([Net Sales])), [Net Sales], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Net Sales])
+		displayFolder: 13 Top N helpers
+		lineageTag: 1c51a44b-74a3-5c90-8496-9dd5d01aae3d
+
+	measure 'Top 10 Stores by Total Profit' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Store'[Store Name]), NOT ISBLANK([Total Profit])), [Total Profit], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Total Profit])
+		displayFolder: 13 Top N helpers
+		lineageTag: 709bf744-ee04-585d-be59-e4f7acf1555d
+
+	measure 'Top 10 Stores by Total Cost' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Store'[Store Name]), NOT ISBLANK([Total Cost])), [Total Cost], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Total Cost])
+		displayFolder: 13 Top N helpers
+		lineageTag: f1e8a2cc-bbb8-5bf7-b832-f4c4da8c7abe
+
+	measure 'Top 10 Stores by Avg Days to Ship' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Store'[Store Name]), NOT ISBLANK([Avg Days to Ship])), [Avg Days to Ship], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Avg Days to Ship])
+		displayFolder: 13 Top N helpers
+		lineageTag: 0b27beaf-c68c-5e9f-9ff4-7268a5fa190c
+
+	measure 'Top 10 Stores by Returned Orders' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Store'[Store Name]), NOT ISBLANK([Returned Orders])), [Returned Orders], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Returned Orders])
+		displayFolder: 13 Top N helpers
+		lineageTag: 5059c645-62c2-5dd7-949c-80aa67899145
+
+	measure 'Top 10 Cities by Net Sales' =
+			VAR r = RANKX(FILTER(ALLSELECTED('Store'[Store City]), NOT ISBLANK([Net Sales])), [Net Sales], , DESC, Dense)
+			RETURN IF(NOT ISBLANK(r) && r <= 10, [Net Sales])
+		displayFolder: 13 Top N helpers
+		lineageTag: 84197bd4-b4ff-5ebc-8ad0-f6dda4fd39e1
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d2d71d25-5833-51eb-bffc-974e790a1678
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.TransformColumnTypes(#table({"Value"}, {{1}}), {{"Value", Int64.Type}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

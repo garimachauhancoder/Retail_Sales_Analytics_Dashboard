@@ -1,0 +1,146 @@
+table Customer
+	lineageTag: 7af62519-e121-5733-af76-b69a1d377320
+
+	column 'Customer ID'
+		dataType: string
+		isKey
+		lineageTag: d61644d4-9f0c-55ad-b31f-dcd5ec09b07e
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 6b4a8e5b-e449-5574-a674-87a6a3a86266
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+	column 'First Order Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: dc262251-1b53-59f3-865a-be4e3015ac04
+		summarizeBy: none
+		sourceColumn: First Order Date
+
+		variation Variation
+			isDefault
+			relationship: 63d531bb-d135-4877-92e3-fac0235fef4b
+			defaultHierarchy: LocalDateTable_da3ac477-0e71-4dc3-b014-c8cf74ff9486.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last Order Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 6f53a5c7-15aa-5744-b039-b960d0f0c11e
+		summarizeBy: none
+		sourceColumn: Last Order Date
+
+		variation Variation
+			isDefault
+			relationship: 6a6e2d72-9996-4367-8672-7f58ecc98087
+			defaultHierarchy: LocalDateTable_5da406bc-8baa-434c-8151-7a2ec38dfaee.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Lifetime Orders'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ee1944b-715c-5482-b55c-22e2a4082ca7
+		summarizeBy: sum
+		sourceColumn: Lifetime Orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lifetime Net Sales'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 19ab4e87-04c5-5c61-86ef-10eda51175cf
+		summarizeBy: sum
+		sourceColumn: Lifetime Net Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lifetime Profit'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 5745d71a-f1cf-514d-8e0c-76dfd46dfc92
+		summarizeBy: sum
+		sourceColumn: Lifetime Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Type'
+		dataType: string
+		lineageTag: 7a8ee4cc-c573-57e7-b5bd-c0604be2a3f9
+		summarizeBy: none
+		sourceColumn: Customer Type
+
+	column 'Purchase Frequency Group'
+		dataType: string
+		lineageTag: 2038ac4c-47f5-5986-a224-fba3e434533f
+		summarizeBy: none
+		sourceColumn: Purchase Frequency Group
+		sortByColumn: 'Purchase Frequency Sort'
+
+	column 'CLV Tier'
+		dataType: string
+		lineageTag: cd03516a-3949-561a-bd4b-94b5a92b91c2
+		summarizeBy: none
+		sourceColumn: CLV Tier
+		sortByColumn: 'CLV Tier Sort'
+
+	column 'Profile Check'
+		dataType: string
+		lineageTag: cf2a8ec1-dc2c-56fb-8241-e0fa3d271d16
+		summarizeBy: none
+		sourceColumn: Profile Check
+
+	column 'CLV Tier Sort'
+		dataType: int64
+		isHidden
+		lineageTag: a75455e1-5b86-5eda-a560-b7b8b76a16d3
+		summarizeBy: sum
+		sourceColumn: CLV Tier Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Frequency Sort'
+		dataType: int64
+		isHidden
+		lineageTag: de8618cd-728c-56e3-b543-41873f3431be
+		summarizeBy: sum
+		sourceColumn: Purchase Frequency Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Table.Buffer(Table.SelectColumns(Clean_Sales, {"customer_id", "customer_name", "order_date", "net_sales", "profit"})),
+				    GroupedByCustomer = Table.Group(Source, {"customer_id"}, {
+				        {"Customer Name", each List.First([customer_name]), type text},
+				        {"Distinct Names", each List.Count(List.Distinct([customer_name])), Int64.Type},
+				        {"First Order Date", each List.Min([order_date]), type date},
+				        {"Last Order Date", each List.Max([order_date]), type date},
+				        {"Lifetime Orders", each Table.RowCount(_), Int64.Type},
+				        {"Lifetime Net Sales", each List.Sum([net_sales]), Currency.Type},
+				        {"Lifetime Profit", each List.Sum([profit]), Currency.Type}
+				    }),
+				    RenamedKey = Table.RenameColumns(GroupedByCustomer, {{"customer_id", "Customer ID"}}),
+				    SortedSales = List.Sort(Table.Column(RenamedKey, "Lifetime Net Sales")),
+				    CustomerCount = List.Count(SortedSales),
+				    HighCutoff = SortedSales{Number.RoundDown((CustomerCount - 1) * ClvHighPercentile)},
+				    MediumCutoff = SortedSales{Number.RoundDown((CustomerCount - 1) * ClvMediumPercentile)},
+				    AddedCustomerType = Table.AddColumn(RenamedKey, "Customer Type", each if [Lifetime Orders] > 1 then "Repeat Customer" else "One-time Customer", type text),
+				    AddedFrequency = Table.AddColumn(AddedCustomerType, "Purchase Frequency Group", each if [Lifetime Orders] = 1 then "1 order" else if [Lifetime Orders] = 2 then "2 orders" else "3+ orders", type text),
+				    AddedClvTier = Table.AddColumn(AddedFrequency, "CLV Tier", each if [Lifetime Net Sales] >= HighCutoff then "High Value" else if [Lifetime Net Sales] >= MediumCutoff then "Medium Value" else "Low Value", type text),
+				    AddedProfileCheck = Table.AddColumn(AddedClvTier, "Profile Check", each if [Distinct Names] > 1 then "Conflicting profile (ID reused)" else "Consistent profile", type text),
+				    RemovedHelper = Table.RemoveColumns(AddedProfileCheck, {"Distinct Names"}),
+				    AddedClvTierSort = Table.AddColumn(RemovedHelper, "CLV Tier Sort", each if [CLV Tier] = "High Value" then 1 else if [CLV Tier] = "Medium Value" then 2 else if [CLV Tier] = "Low Value" then 3 else 99, Int64.Type),
+				    AddedFreqSort = Table.AddColumn(AddedClvTierSort, "Purchase Frequency Sort", each if [Purchase Frequency Group] = "1 order" then 1 else if [Purchase Frequency Group] = "2 orders" then 2 else 3, Int64.Type)
+				in
+				    AddedFreqSort
+
+	annotation PBI_ResultType = Table
+

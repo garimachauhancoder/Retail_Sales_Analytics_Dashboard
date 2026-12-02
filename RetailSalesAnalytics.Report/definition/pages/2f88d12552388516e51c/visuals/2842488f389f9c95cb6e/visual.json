@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "2842488f389f9c95cb6e",
+  "position": {
+    "x": 643,
+    "y": 124,
+    "z": 1090,
+    "height": 76,
+    "width": 201,
+    "tabOrder": 1090
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Pending Orders"
+                }
+              },
+              "queryRef": "_Measures.Pending Orders",
+              "nativeQueryRef": "Pending Orders"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

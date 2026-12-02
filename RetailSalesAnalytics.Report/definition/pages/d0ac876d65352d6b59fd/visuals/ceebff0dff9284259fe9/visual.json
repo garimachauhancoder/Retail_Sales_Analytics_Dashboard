@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ceebff0dff9284259fe9",
+  "position": {
+    "x": 643,
+    "y": 124,
+    "z": 1090,
+    "height": 76,
+    "width": 201,
+    "tabOrder": 1090
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales per Customer"
+                }
+              },
+              "queryRef": "_Measures.Net Sales per Customer",
+              "nativeQueryRef": "Net Sales per Customer"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

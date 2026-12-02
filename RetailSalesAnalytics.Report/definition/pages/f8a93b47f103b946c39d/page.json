@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "f8a93b47f103b946c39d",
+  "displayName": "9 Cost Analysis",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

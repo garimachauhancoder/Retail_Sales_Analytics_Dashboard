@@ -1,0 +1,60 @@
+expression DataFilePath = "C:\RetailSalesAnalytics\Data\big_data_retail_sales_data.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1ad1502e-9911-5f35-86db-9641c805469f
+
+	annotation PBI_ResultType = Text
+
+expression MaxValidAge = 100 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 636115e5-9890-5f50-872d-03654a937b21
+
+	annotation PBI_ResultType = Number
+
+expression MaxValidQuantity = 50 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: d2e69312-0acb-5745-a364-97496c0fe9f6
+
+	annotation PBI_ResultType = Number
+
+expression MaxValidDaysToShip = 30 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 32b499d3-2f92-5754-a721-ab56725e01dc
+
+	annotation PBI_ResultType = Number
+
+expression ClvHighPercentile = 0.8 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: b740ae4c-cda4-52b8-a89b-37fdec690217
+
+	annotation PBI_ResultType = Number
+
+expression ClvMediumPercentile = 0.5 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 60e8a6b7-51ae-5cda-90af-17d53f77320b
+
+	annotation PBI_ResultType = Number
+
+expression Raw_Sales =
+		let
+		    Source = Csv.Document(File.Contents(DataFilePath), [Delimiter = ",", Columns = 46, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"transaction_id", type text}, {"order_date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"day", Int64.Type}, {"day_of_week", type text}, {"quarter", type text}, {"customer_id", type text}, {"customer_name", type text}, {"customer_first_name", type text}, {"customer_last_name", type text}, {"gender", type text}, {"age", Int64.Type}, {"age_group", type text}, {"customer_city", type text}, {"region", type text}, {"store_id", type text}, {"store_name", type text}, {"store_city", type text}, {"product_id", type text}, {"product_name", type text}, {"category", type text}, {"sub_category", type text}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"cost_price", Currency.Type}, {"discount_pct", type number}, {"gross_sales", Currency.Type}, {"discount_amount", Currency.Type}, {"net_sales", Currency.Type}, {"total_cost", Currency.Type}, {"profit", Currency.Type}, {"profit_margin_pct", type number}, {"shipping_cost", Currency.Type}, {"payment_method", type text}, {"customer_satisfaction", Int64.Type}, {"order_status", type text}, {"return_flag", type logical}, {"days_to_ship", Int64.Type}, {"is_weekend", type logical}, {"discount_tier", type text}, {"shipping_speed_tier", type text}, {"is_repeat_customer", type logical}, {"customer_order_count", Int64.Type}, {"clv_tier", type text}, {"high_sales_low_profit", type logical}}, "en-US")
+		in
+		    ChangedTypes
+	lineageTag: c404f07b-91f8-5716-9ee9-e2823630f494
+
+	annotation PBI_ResultType = Table
+
+expression Clean_Sales =
+		let
+		    Source = Raw_Sales,
+		    // 1. Trim text so keys and labels match exactly
+		    TrimmedText = Table.TransformColumns(Source, {{"transaction_id", Text.Trim, type text}, {"customer_id", Text.Trim, type text}, {"customer_name", Text.Trim, type text}, {"gender", Text.Trim, type text}, {"age_group", Text.Trim, type text}, {"store_id", Text.Trim, type text}, {"store_name", Text.Trim, type text}, {"store_city", Text.Trim, type text}, {"product_id", Text.Trim, type text}, {"product_name", Text.Trim, type text}, {"category", Text.Trim, type text}, {"sub_category", Text.Trim, type text}, {"payment_method", Text.Trim, type text}, {"order_status", Text.Trim, type text}, {"region", Text.Trim, type text}}),
+		    // 2. Remove duplicate orders - the first row of each Transaction ID is kept
+		    RemovedDuplicates = Table.Distinct(Table.Buffer(TrimmedText), {"transaction_id"}),
+		    // 3. Remove rows with impossible values (age 999/150, quantity 999, days to ship 45/100 ...)
+		    RemovedInvalidRows = Table.SelectRows(RemovedDuplicates, each [age] >= 18 and [age] <= MaxValidAge and [quantity] >= 1 and [quantity] <= MaxValidQuantity and [days_to_ship] >= 0 and [days_to_ship] <= MaxValidDaysToShip),
+		    // 4. Source system flag (the file combines TXN-prefixed and ORD-prefixed order feeds)
+		    AddedSourceSystem = Table.AddColumn(RemovedInvalidRows, "source_system", each if Text.StartsWith([transaction_id], "TXN") then "TXN Feed" else "ORD Feed", type text),
+		    // 5. Natural product key (product_id is reused across different products in the file)
+		    AddedProductKey = Table.AddColumn(AddedSourceSystem, "product_key", each [category] & " | " & [sub_category] & " | " & [product_name], type text)
+		in
+		    AddedProductKey
+	lineageTag: eaef69e9-f4ec-5af5-a83a-211cc768d816
+
+	annotation PBI_ResultType = Table
+

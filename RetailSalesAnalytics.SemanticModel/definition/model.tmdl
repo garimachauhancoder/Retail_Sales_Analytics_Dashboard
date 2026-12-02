@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Sales","Date","Store","Product","Customer","DataQuality","_Measures","DataFilePath","MaxValidAge","MaxValidQuantity","MaxValidDaysToShip","ClvHighPercentile","ClvMediumPercentile","Raw_Sales","Clean_Sales"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Sales
+ref table Date
+ref table Store
+ref table Product
+ref table Customer
+ref table DataQuality
+ref table _Measures
+ref table DateTableTemplate_4ad001d6-4318-46b2-8485-62132a01d8d7
+ref table LocalDateTable_da3ac477-0e71-4dc3-b014-c8cf74ff9486
+ref table LocalDateTable_5da406bc-8baa-434c-8151-7a2ec38dfaee
+

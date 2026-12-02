@@ -1,0 +1,26 @@
+relationship 4defb7bc-4188-5461-8433-4338b482712a
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.Date
+
+relationship e56e830f-9fb5-5c7d-b055-4101b7b841e5
+	fromColumn: Sales.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship e660bb83-66b8-5fbf-8dbf-5fd58128f65f
+	fromColumn: Sales.'Store Name'
+	toColumn: Store.'Store Name'
+
+relationship b123b9d2-6fb2-59d8-91d0-c763ef3080c6
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 63d531bb-d135-4877-92e3-fac0235fef4b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customer.'First Order Date'
+	toColumn: LocalDateTable_da3ac477-0e71-4dc3-b014-c8cf74ff9486.Date
+
+relationship 6a6e2d72-9996-4367-8672-7f58ecc98087
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customer.'Last Order Date'
+	toColumn: LocalDateTable_5da406bc-8baa-434c-8151-7a2ec38dfaee.Date
+

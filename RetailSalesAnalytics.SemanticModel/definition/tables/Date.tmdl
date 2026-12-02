@@ -1,0 +1,122 @@
+table Date
+	lineageTag: 3d473063-7b8d-5980-8f77-491c34be0306
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: d55302d8-8c6a-51b6-888b-25629cd6bea4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b6cda2bb-f3e4-57fd-a050-e4b311e4b76e
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Quarter Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: b27822b0-b0bc-51e2-810f-843e9e3c442d
+		summarizeBy: none
+		sourceColumn: Quarter Number
+
+	column Quarter
+		dataType: string
+		lineageTag: a095a996-7cff-559a-ace7-7e1e6eaa941a
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Year-Quarter
+		dataType: string
+		lineageTag: a93f3694-5fb5-527a-b70c-412d2a6daad6
+		summarizeBy: none
+		sourceColumn: Year-Quarter
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 184d2954-3c6a-53b2-a837-81fdfd389056
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: df0a6dac-770c-51fc-9d92-93f505d4003c
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+	column 'Month Short'
+		dataType: string
+		lineageTag: 6911b652-a052-5ddb-8f1f-7d3229b26704
+		summarizeBy: none
+		sourceColumn: Month Short
+		sortByColumn: 'Month Number'
+
+	column Year-Month
+		dataType: string
+		lineageTag: 17e0a31d-efed-5bfc-81e0-87de1654a68e
+		summarizeBy: none
+		sourceColumn: Year-Month
+
+	column 'Day of Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 185b70ec-a2f6-53fe-bee2-7baecb47e3ae
+		summarizeBy: none
+		sourceColumn: Day of Month
+
+	column 'Day Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: a133ffcb-cb38-5487-9f75-370cbe47e070
+		summarizeBy: none
+		sourceColumn: Day Number
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 31f11dde-e2e0-5840-b907-16a8c5049e95
+		summarizeBy: none
+		sourceColumn: Day Name
+		sortByColumn: 'Day Number'
+
+	column 'Day Type'
+		dataType: string
+		lineageTag: c5a9084c-c347-5d5e-94df-328ce548fa8e
+		summarizeBy: none
+		sourceColumn: Day Type
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    OrderDates = Table.Column(Clean_Sales, "order_date"),
+				    StartDate = Date.StartOfYear(List.Min(OrderDates)),
+				    EndDate = Date.EndOfYear(List.Max(OrderDates)),
+				    DayCount = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    DateTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    TypedDate = Table.TransformColumnTypes(DateTable, {{"Date", type date}}),
+				    AddYear = Table.AddColumn(TypedDate, "Year", each Date.Year([Date]), Int64.Type),
+				    AddQuarterNumber = Table.AddColumn(AddYear, "Quarter Number", each Date.QuarterOfYear([Date]), Int64.Type),
+				    AddQuarter = Table.AddColumn(AddQuarterNumber, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddYearQuarter = Table.AddColumn(AddQuarter, "Year-Quarter", each Text.From(Date.Year([Date])) & "-Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddMonthNumber = Table.AddColumn(AddYearQuarter, "Month Number", each Date.Month([Date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonthNumber, "Month Name", each Date.MonthName([Date], "en-US"), type text),
+				    AddMonthShort = Table.AddColumn(AddMonthName, "Month Short", each Text.Start(Date.MonthName([Date], "en-US"), 3), type text),
+				    AddYearMonth = Table.AddColumn(AddMonthShort, "Year-Month", each Text.From(Date.Year([Date])) & "-" & Text.PadStart(Text.From(Date.Month([Date])), 2, "0"), type text),
+				    AddDayOfMonth = Table.AddColumn(AddYearMonth, "Day of Month", each Date.Day([Date]), Int64.Type),
+				    AddDayNumber = Table.AddColumn(AddDayOfMonth, "Day Number", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+				    AddDayName = Table.AddColumn(AddDayNumber, "Day Name", each Date.DayOfWeekName([Date], "en-US"), type text),
+				    AddDayType = Table.AddColumn(AddDayName, "Day Type", each if Date.DayOfWeek([Date], Day.Monday) >= 5 then "Weekend" else "Weekday", type text)
+				in
+				    AddDayType
+
+	annotation PBI_ResultType = Table
+

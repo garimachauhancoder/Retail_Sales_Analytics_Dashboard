@@ -1,0 +1,209 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "2a35eaaf590c086ac1da",
+  "position": {
+    "x": 632,
+    "y": 72,
+    "z": 1020,
+    "height": 632,
+    "width": 632,
+    "tabOrder": 1020
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How the data was prepared (Power Query)",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#0B2545",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source: big_data_retail_sales_data.csv, 46 columns. It combines two order feeds, identified by the TXN- and ORD- Transaction ID prefixes (Source System).",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Currency: all amounts are used exactly as stored (one currency, no conversion). Use the Source System slicer to compare or isolate the two feeds.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Duplicates: repeated Transaction IDs are removed, keeping the first row.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Invalid values: rows with age, quantity or days to ship above the thresholds set in the MaxValidAge, MaxValidQuantity and MaxValidDaysToShip parameters are removed.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Order status: Net Sales, Profit and Cost include all statuses (Delivered, Shipped, Pending, Cancelled, Returned).",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Profit = Net Sales minus Total Cost. Shipping cost is reported separately.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Customer city is identical to store city in every row, so one Store City field is used for both.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Customers are identified by Customer ID, as in the use-case document. Some IDs are shared by different people (see the log), so repeat-customer results are ID-level repeats.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "CLV Tier is recalculated from cleaned data: High = lifetime net sales at or above the ClvHighPercentile, Medium = at or above ClvMediumPercentile, otherwise Low.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2B3A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

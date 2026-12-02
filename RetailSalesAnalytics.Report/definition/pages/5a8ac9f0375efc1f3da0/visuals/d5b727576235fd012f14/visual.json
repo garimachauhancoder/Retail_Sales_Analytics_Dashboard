@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d5b727576235fd012f14",
+  "position": {
+    "x": 852,
+    "y": 124,
+    "z": 1100,
+    "height": 76,
+    "width": 201,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "High Sales Low Profit Orders"
+                }
+              },
+              "queryRef": "_Measures.High Sales Low Profit Orders",
+              "nativeQueryRef": "High Sales Low Profit Orders"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

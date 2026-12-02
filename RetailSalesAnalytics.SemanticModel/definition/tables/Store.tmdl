@@ -1,0 +1,44 @@
+table Store
+	lineageTag: e4264524-df8b-50d9-bc2e-b3b111903cc9
+
+	column 'Store Name'
+		dataType: string
+		isHidden
+		lineageTag: c2783d59-b00e-5284-a8ff-800e95c5af04
+		summarizeBy: none
+		sourceColumn: Store Name
+
+	column 'Store City'
+		dataType: string
+		lineageTag: a96fb35e-675e-52df-b6a5-59065e4462e2
+		summarizeBy: none
+		sourceColumn: Store City
+
+	column Region
+		dataType: string
+		lineageTag: 2b8cad1e-c239-557a-9003-8e8a5fbfea76
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Store Format'
+		dataType: string
+		lineageTag: b24f297f-9bb8-51ac-b22a-2b1e6e459166
+		summarizeBy: none
+		sourceColumn: Store Format
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = Clean_Sales,
+				    SelectedColumns = Table.SelectColumns(Source, {"store_name", "store_city", "region"}),
+				    DistinctStores = Table.Distinct(SelectedColumns, {"store_name"}),
+				    AddedStoreFormat = Table.AddColumn(DistinctStores, "Store Format", each List.Last(Text.Split([store_name], " ")), type text),
+				    RenamedColumns = Table.RenameColumns(AddedStoreFormat, {{"store_name", "Store Name"}, {"store_city", "Store City"}, {"region", "Region"}}),
+				    SortedRows = Table.Sort(RenamedColumns, {{"Region", Order.Ascending}, {"Store City", Order.Ascending}, {"Store Name", Order.Ascending}}),
+				    ChangedTypes = Table.TransformColumnTypes(SortedRows, {{"Store Name", type text}, {"Store City", type text}, {"Region", type text}, {"Store Format", type text}})
+				in
+				    ChangedTypes
+
+	annotation PBI_ResultType = Table
+

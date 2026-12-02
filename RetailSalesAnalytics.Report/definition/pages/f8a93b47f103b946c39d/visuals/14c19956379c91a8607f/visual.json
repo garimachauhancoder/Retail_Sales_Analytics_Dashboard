@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "14c19956379c91a8607f",
+  "position": {
+    "x": 643,
+    "y": 124,
+    "z": 1090,
+    "height": 76,
+    "width": 201,
+    "tabOrder": 1090
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cost to Sales Ratio %"
+                }
+              },
+              "queryRef": "_Measures.Cost to Sales Ratio %",
+              "nativeQueryRef": "Cost to Sales Ratio %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,43 @@
+table Product
+	lineageTag: 3dafb846-63ed-5b2f-a223-2e3ca954f04e
+
+	column 'Product Key'
+		dataType: string
+		isHidden
+		lineageTag: 1bc25e98-d17d-5078-a68f-540458d01b4d
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	column Category
+		dataType: string
+		lineageTag: 91829988-b5fe-5209-9e07-01212a571060
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Sub-Category
+		dataType: string
+		lineageTag: eb619dbb-54df-516c-aea1-20339e8e0cc8
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 8d590665-e1e4-5283-a3ed-073d2d7e20f4
+		summarizeBy: none
+		sourceColumn: Product Name
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Clean_Sales,
+				    SelectedColumns = Table.SelectColumns(Source, {"product_key", "category", "sub_category", "product_name"}),
+				    DistinctProducts = Table.Distinct(SelectedColumns, {"product_key"}),
+				    RenamedColumns = Table.RenameColumns(DistinctProducts, {{"product_key", "Product Key"}, {"category", "Category"}, {"sub_category", "Sub-Category"}, {"product_name", "Product Name"}}),
+				    SortedRows = Table.Sort(RenamedColumns, {{"Category", Order.Ascending}, {"Product Name", Order.Ascending}}),
+				    ChangedTypes = Table.TransformColumnTypes(SortedRows, {{"Product Key", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}})
+				in
+				    ChangedTypes
+
+	annotation PBI_ResultType = Table
+

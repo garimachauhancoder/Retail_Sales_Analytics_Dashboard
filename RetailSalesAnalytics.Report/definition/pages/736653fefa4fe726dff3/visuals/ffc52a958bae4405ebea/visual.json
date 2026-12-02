@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ffc52a958bae4405ebea",
+  "position": {
+    "x": 643,
+    "y": 124,
+    "z": 1090,
+    "height": 76,
+    "width": 201,
+    "tabOrder": 1090
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "High Value Sales %"
+                }
+              },
+              "queryRef": "_Measures.High Value Sales %",
+              "nativeQueryRef": "High Value Sales %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

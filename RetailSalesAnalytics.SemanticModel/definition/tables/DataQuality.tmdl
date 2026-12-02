@@ -1,0 +1,50 @@
+table DataQuality
+	lineageTag: 9deb57bb-307c-531a-b9c1-a1a8f5db850f
+
+	column 'Step No'
+		dataType: int64
+		lineageTag: 89f69f4e-bdef-5236-99f4-c74d7e29a137
+		summarizeBy: none
+		sourceColumn: Step No
+
+	column Check
+		dataType: string
+		lineageTag: 6ccab82e-25dc-5b35-8743-0df9fa0b0484
+		summarizeBy: none
+		sourceColumn: Check
+
+	column Count
+		dataType: int64
+		lineageTag: 798a99c5-2bd8-5054-878f-66a4b7d8ea80
+		summarizeBy: none
+		sourceColumn: Count
+
+	column 'Rule Applied'
+		dataType: string
+		lineageTag: 845020ae-076e-531a-a2e6-847778b3897d
+		summarizeBy: none
+		sourceColumn: Rule Applied
+
+	partition DataQuality = m
+		mode: import
+		source =
+				let
+				    RawRows = Table.RowCount(Raw_Sales),
+				    TrimmedIds = Table.TransformColumns(Raw_Sales, {{"transaction_id", Text.Trim, type text}}),
+				    DistinctRows = Table.RowCount(Table.Distinct(Table.Buffer(TrimmedIds), {"transaction_id"})),
+				    CleanRows = Table.RowCount(Clean_Sales),
+				    NamesPerCustomer = Table.Group(Table.SelectColumns(Clean_Sales, {"customer_id", "customer_name"}), {"customer_id"}, {{"Names", each List.Count(List.Distinct([customer_name])), Int64.Type}}),
+				    ReusedIds = Table.RowCount(Table.SelectRows(NamesPerCustomer, each [Names] > 1)),
+				    RawTable = #table({"Step No", "Check", "Count", "Rule Applied"}, {
+				        {1, "Rows in source CSV", RawRows, "All rows read from big_data_retail_sales_data.csv"},
+				        {2, "Duplicate order IDs removed", RawRows - DistinctRows, "First row kept for every Transaction ID"},
+				        {3, "Rows with impossible values removed", DistinctRows - CleanRows, "Age 18 to " & Text.From(MaxValidAge) & ", Quantity 1 to " & Text.From(MaxValidQuantity) & ", Days to ship 0 to " & Text.From(MaxValidDaysToShip)},
+				        {4, "Rows loaded to the model", CleanRows, "Used by every report page"},
+				        {5, "Customer IDs shared by different people", ReusedIds, "Same Customer ID, different name - treated as one customer (ID based)"}
+				    }),
+				    Result = Table.TransformColumnTypes(RawTable, {{"Step No", Int64.Type}, {"Check", type text}, {"Count", Int64.Type}, {"Rule Applied", type text}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

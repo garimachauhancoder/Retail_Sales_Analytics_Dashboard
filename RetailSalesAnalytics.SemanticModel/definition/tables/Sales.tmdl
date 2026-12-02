@@ -1,0 +1,308 @@
+table Sales
+	lineageTag: 49eea2b1-9d45-5aa5-8baa-2349b2e0d633
+
+	column 'Transaction ID'
+		dataType: string
+		lineageTag: ab8201da-c1a0-513b-b845-fc6e9dba6424
+		summarizeBy: none
+		sourceColumn: Transaction ID
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 7e438fad-36b8-5dbb-9eaa-cb184530e5fd
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: c3be663c-ed06-52e7-a737-5054ab1f89cb
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Store Name'
+		dataType: string
+		isHidden
+		lineageTag: 29504a8e-7c5c-5f75-9989-68d2d7346d8a
+		summarizeBy: none
+		sourceColumn: Store Name
+
+	column 'Product Key'
+		dataType: string
+		isHidden
+		lineageTag: 5b06093a-ffd6-5fa1-a1e6-d9745de4ec5d
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	column 'Store ID'
+		dataType: string
+		lineageTag: 6dcd0d2d-3fdc-513e-84e0-01ffecd191c6
+		summarizeBy: none
+		sourceColumn: Store ID
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 2c9a392c-ac6a-59b5-a61f-db5c7c02d6e1
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Gender
+		dataType: string
+		lineageTag: 28da8f1b-d27f-5bc4-b2bb-01ff2f35104a
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 5932ce99-9b13-564e-a30c-33f34ece4c29
+		summarizeBy: none
+		sourceColumn: Age
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 5b278cf5-7fa9-506e-9836-a778c0a9179e
+		summarizeBy: none
+		sourceColumn: Age Group
+		sortByColumn: 'Age Group Sort'
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: e536893f-165f-51c0-8672-a882b27a7829
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column 'Unit Price'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 5f016336-669b-5f52-9a3d-aff9bc1fa439
+		summarizeBy: none
+		sourceColumn: Unit Price
+
+	column 'Cost Price'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: c52fef6b-2471-5ef4-8527-dda9f0441881
+		summarizeBy: none
+		sourceColumn: Cost Price
+
+	column 'Discount Pct'
+		dataType: double
+		formatString: 0%
+		lineageTag: 5c9191cf-e7cc-5b33-b20f-17cdeed50eec
+		summarizeBy: none
+		sourceColumn: Discount Pct
+
+	column 'Gross Sales Amt'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: f7a1119f-3cb6-5e60-9b4a-26520e2f433b
+		summarizeBy: none
+		sourceColumn: Gross Sales Amt
+
+	column 'Discount Amt'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 4cdd8e63-5125-5112-ba22-9776cfce0dad
+		summarizeBy: none
+		sourceColumn: Discount Amt
+
+	column 'Net Sales Amt'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 0e7d227f-57d2-5b7f-bc57-29dbe1ceb89b
+		summarizeBy: none
+		sourceColumn: Net Sales Amt
+
+	column 'Total Cost Amt'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 949a398f-6f2a-5a8b-a986-2eac6aab6060
+		summarizeBy: none
+		sourceColumn: Total Cost Amt
+
+	column 'Profit Amt'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 1c091aae-349e-5d26-b987-2e6b4ff48528
+		summarizeBy: none
+		sourceColumn: Profit Amt
+
+	column 'Profit Margin Pct'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: e954f787-df72-5edb-bc58-654c1db0b557
+		summarizeBy: none
+		sourceColumn: Profit Margin Pct
+
+	column 'Shipping Cost Amt'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: e7f4b84e-c8df-51eb-a0eb-84cfcd0be41f
+		summarizeBy: none
+		sourceColumn: Shipping Cost Amt
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 27c70c46-24c6-5e48-8c48-e02fc60eef53
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+	column 'Customer Satisfaction'
+		dataType: int64
+		formatString: 0
+		lineageTag: b1b782f1-940a-5f29-8b5f-388d1daac133
+		summarizeBy: none
+		sourceColumn: Customer Satisfaction
+
+	column 'Order Status'
+		dataType: string
+		lineageTag: 9c8a7167-e970-5b35-9c0c-1f76a4262763
+		summarizeBy: none
+		sourceColumn: Order Status
+		sortByColumn: 'Order Status Sort'
+
+	column 'Return Flag'
+		dataType: boolean
+		lineageTag: ec5e7296-fa60-5edf-8ad8-28edf548037f
+		summarizeBy: none
+		sourceColumn: Return Flag
+
+	column 'Days To Ship'
+		dataType: int64
+		formatString: 0
+		lineageTag: b326bcee-c791-5c6f-85d5-9c23d14de8f9
+		summarizeBy: none
+		sourceColumn: Days To Ship
+
+	column 'Discount Tier'
+		dataType: string
+		lineageTag: 40fa534c-3f70-562d-9472-cc06f0887fd5
+		summarizeBy: none
+		sourceColumn: Discount Tier
+		sortByColumn: 'Discount Tier Sort'
+
+	column 'Shipping Speed Tier'
+		dataType: string
+		lineageTag: 75f6c6bb-6fa8-5512-a493-b53b0da7946f
+		summarizeBy: none
+		sourceColumn: Shipping Speed Tier
+		sortByColumn: 'Shipping Speed Sort'
+
+	column 'High Sales Low Profit'
+		dataType: boolean
+		lineageTag: 080f5198-c820-5dc2-bddc-a15f446177d4
+		summarizeBy: none
+		sourceColumn: High Sales Low Profit
+
+	column 'Source System'
+		dataType: string
+		lineageTag: 3f2d5775-63fe-522f-9352-b42576ad611a
+		summarizeBy: none
+		sourceColumn: Source System
+
+	column 'Age Group Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 5b96eaa0-661f-521c-99a2-b2cc86c3f370
+		summarizeBy: none
+		sourceColumn: Age Group Sort
+
+	column 'Discount Tier Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 5b8c0aa0-64e3-5a25-9380-a3cab500aab9
+		summarizeBy: none
+		sourceColumn: Discount Tier Sort
+
+	column 'Shipping Speed Sort'
+		dataType: int64
+		isHidden
+		lineageTag: c1dd04ba-b4bb-5e26-8b69-28e8855c7386
+		summarizeBy: none
+		sourceColumn: Shipping Speed Sort
+
+	column 'Order Status Sort'
+		dataType: int64
+		isHidden
+		lineageTag: d02a6b4b-3708-5207-bc81-ec60a21a9521
+		summarizeBy: none
+		sourceColumn: Order Status Sort
+
+	column 'Return Status'
+		dataType: string
+		lineageTag: 1333f02e-e02c-58f2-a4a3-4b9935e55a32
+		summarizeBy: none
+		sourceColumn: Return Status
+
+	column 'Profit Status'
+		dataType: string
+		lineageTag: ee3e4e61-d55c-5630-9326-daeca5390383
+		summarizeBy: none
+		sourceColumn: Profit Status
+
+	column 'Satisfaction Group'
+		dataType: string
+		lineageTag: 66a18efb-e048-5ccd-acd6-0eea592a3cf0
+		summarizeBy: none
+		sourceColumn: Satisfaction Group
+		sortByColumn: 'Satisfaction Group Sort'
+
+	column 'Satisfaction Group Sort'
+		dataType: int64
+		isHidden
+		lineageTag: dc36b430-22a7-5d55-8c0a-7c00499cda72
+		summarizeBy: none
+		sourceColumn: Satisfaction Group Sort
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 85e5e5de-4094-52f8-aeda-c74d75f8cb41
+		summarizeBy: none
+		sourceColumn: Discount Band
+		sortByColumn: 'Discount Band Sort'
+
+	column 'Discount Band Sort'
+		dataType: int64
+		isHidden
+		lineageTag: c61dbc9b-a626-59ce-9bc2-f92a22bb9fea
+		summarizeBy: none
+		sourceColumn: Discount Band Sort
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Clean_Sales,
+				    SelectedColumns = Table.SelectColumns(Source, {"transaction_id", "order_date", "customer_id", "store_name", "product_key", "store_id", "product_id", "gender", "age", "age_group", "quantity", "unit_price", "cost_price", "discount_pct", "gross_sales", "discount_amount", "net_sales", "total_cost", "profit", "profit_margin_pct", "shipping_cost", "payment_method", "customer_satisfaction", "order_status", "return_flag", "days_to_ship", "discount_tier", "shipping_speed_tier", "high_sales_low_profit", "source_system"}),
+				    RenamedColumns = Table.RenameColumns(SelectedColumns, {{"transaction_id", "Transaction ID"}, {"order_date", "Order Date"}, {"customer_id", "Customer ID"}, {"store_name", "Store Name"}, {"product_key", "Product Key"}, {"store_id", "Store ID"}, {"product_id", "Product ID"}, {"gender", "Gender"}, {"age", "Age"}, {"age_group", "Age Group"}, {"quantity", "Quantity"}, {"unit_price", "Unit Price"}, {"cost_price", "Cost Price"}, {"discount_pct", "Discount Pct"}, {"gross_sales", "Gross Sales Amt"}, {"discount_amount", "Discount Amt"}, {"net_sales", "Net Sales Amt"}, {"total_cost", "Total Cost Amt"}, {"profit", "Profit Amt"}, {"profit_margin_pct", "Profit Margin Pct"}, {"shipping_cost", "Shipping Cost Amt"}, {"payment_method", "Payment Method"}, {"customer_satisfaction", "Customer Satisfaction"}, {"order_status", "Order Status"}, {"return_flag", "Return Flag"}, {"days_to_ship", "Days To Ship"}, {"discount_tier", "Discount Tier"}, {"shipping_speed_tier", "Shipping Speed Tier"}, {"high_sales_low_profit", "High Sales Low Profit"}, {"source_system", "Source System"}}),
+				    ChangedTypes = Table.TransformColumnTypes(RenamedColumns, {{"Transaction ID", type text}, {"Order Date", type date}, {"Customer ID", type text}, {"Store Name", type text}, {"Product Key", type text}, {"Store ID", type text}, {"Product ID", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"Age Group", type text}, {"Quantity", Int64.Type}, {"Unit Price", Currency.Type}, {"Cost Price", Currency.Type}, {"Discount Pct", type number}, {"Gross Sales Amt", Currency.Type}, {"Discount Amt", Currency.Type}, {"Net Sales Amt", Currency.Type}, {"Total Cost Amt", Currency.Type}, {"Profit Amt", Currency.Type}, {"Profit Margin Pct", type number}, {"Shipping Cost Amt", Currency.Type}, {"Payment Method", type text}, {"Customer Satisfaction", Int64.Type}, {"Order Status", type text}, {"Return Flag", type logical}, {"Days To Ship", Int64.Type}, {"Discount Tier", type text}, {"Shipping Speed Tier", type text}, {"High Sales Low Profit", type logical}, {"Source System", type text}}),
+				    AddAgeGroupSort = Table.AddColumn(ChangedTypes, "Age Group Sort", each if [Age Group] = "18-25" then 1 else if [Age Group] = "26-35" then 2 else if [Age Group] = "36-50" then 3 else if [Age Group] = "50+" then 4 else 99, Int64.Type),
+				    AddDiscountTierSort = Table.AddColumn(AddAgeGroupSort, "Discount Tier Sort", each if [Discount Tier] = "0% No Discount" then 1 else if [Discount Tier] = "1-10% Low Discount" then 2 else if [Discount Tier] = "11-20% Medium Discount" then 3 else if [Discount Tier] = ">20% High Discount" then 4 else 99, Int64.Type),
+				    AddShippingSpeedSort = Table.AddColumn(AddDiscountTierSort, "Shipping Speed Sort", each if [Shipping Speed Tier] = "Fast (0-2 Days)" then 1 else if [Shipping Speed Tier] = "Standard (3-5 Days)" then 2 else if [Shipping Speed Tier] = "Delayed (>5 Days)" then 3 else 99, Int64.Type),
+				    AddOrderStatusSort = Table.AddColumn(AddShippingSpeedSort, "Order Status Sort", each if [Order Status] = "Delivered" then 1 else if [Order Status] = "Shipped" then 2 else if [Order Status] = "Pending" then 3 else if [Order Status] = "Cancelled" then 4 else if [Order Status] = "Returned" then 5 else 99, Int64.Type),
+				    AddReturnStatus = Table.AddColumn(AddOrderStatusSort, "Return Status", each if [Return Flag] then "Returned" else "Not Returned", type text),
+				    AddProfitStatus = Table.AddColumn(AddReturnStatus, "Profit Status", each if [Profit Amt] < 0 then "Loss-making" else "Profitable", type text),
+				    AddSatisfactionGroup = Table.AddColumn(AddProfitStatus, "Satisfaction Group", each if [Customer Satisfaction] >= 4 then "Satisfied (4-5)" else if [Customer Satisfaction] = 3 then "Neutral (3)" else "Dissatisfied (1-2)", type text),
+				    AddSatisfactionGroupSort = Table.AddColumn(AddSatisfactionGroup, "Satisfaction Group Sort", each if [Customer Satisfaction] >= 4 then 1 else if [Customer Satisfaction] = 3 then 2 else 3, Int64.Type),
+				    AddDiscountBand = Table.AddColumn(AddSatisfactionGroupSort, "Discount Band", each if [Discount Pct] = 0 then "0%" else if [Discount Pct] <= 0.05 then "1-5%" else if [Discount Pct] <= 0.1 then "6-10%" else if [Discount Pct] <= 0.15 then "11-15%" else if [Discount Pct] <= 0.2 then "16-20%" else if [Discount Pct] <= 0.3 then "21-30%" else "31-40%", type text),
+				    AddDiscountBandSort = Table.AddColumn(AddDiscountBand, "Discount Band Sort", each if [Discount Pct] = 0 then 1 else if [Discount Pct] <= 0.05 then 2 else if [Discount Pct] <= 0.1 then 3 else if [Discount Pct] <= 0.15 then 4 else if [Discount Pct] <= 0.2 then 5 else if [Discount Pct] <= 0.3 then 6 else 7, Int64.Type)
+				in
+				    AddDiscountBandSort
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RetailSalesAnalytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fdf0f7dc-a4f0-505c-9d71-241a7e064e2a"
+  }
+}

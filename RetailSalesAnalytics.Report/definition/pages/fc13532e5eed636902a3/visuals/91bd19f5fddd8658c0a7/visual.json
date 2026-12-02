@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "91bd19f5fddd8658c0a7",
+  "position": {
+    "x": 225,
+    "y": 124,
+    "z": 1070,
+    "height": 76,
+    "width": 201,
+    "tabOrder": 1070
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Shipping Cost"
+                }
+              },
+              "queryRef": "_Measures.Avg Shipping Cost",
+              "nativeQueryRef": "Avg Shipping Cost"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ac5d1af84f7872f4509c",
+  "displayName": "7 Sales Trend and Seasonality",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
