@@ -1,30 +1,51 @@
-# Retail Sales Analytics - Power BI Project (PBIP)
+# Retail Sales Analytics
 
-## Open it (3 steps)
-1. Copy this folder to `C:\RetailSalesAnalytics` (the CSV is in `Data\`). If you keep it elsewhere, change the
-   **DataFilePath** parameter (Home > Transform data > Manage parameters) to the full path of the CSV.
-2. Double-click `RetailSalesAnalytics.pbip`. If Desktop asks, enable the preview features
-   *Power BI Project (.pbip) save option*, *Store semantic model using TMDL format* and
-   *Store reports using enhanced metadata format (PBIR)* (File > Options > Preview features), then reopen.
-3. Click **Refresh**. A PBIP stores no data, so visuals fill after the first refresh.
+A Power BI Project (PBIP) for exploring retail sales, profitability, customers, products, stores, returns, payments, delivery, and order status. The report contains 14 pages, from **Executive Overview** and **Customer Behavior and Segmentation** to **Data Notes**.
 
-## Structure
-- `RetailSalesAnalytics.SemanticModel/definition/` - TMDL: `expressions.tmdl` (parameters + Raw_Sales + Clean_Sales Power Query),
-  `tables/*.tmdl` (Sales, Date, Store, Product, Customer, DataQuality, _Measures), `relationships.tmdl`
-- `RetailSalesAnalytics.Report/definition/` - PBIR: 14 pages, 238 visuals; theme in `StaticResources/RegisteredResources/RetailPulseTheme.json`
-- `Data/big_data_retail_sales_data.csv` - your dataset, unchanged
+## Open the report
 
-## Model
-Star schema: Sales (fact) -> Date (Order Date), Store (Store Name), Product (Product Key), Customer (Customer ID); all many-to-one, single direction.
-70 DAX measures in `_Measures` (display folders); all sort order attributes, segmentation bands, and customer tiers are pre-materialized in Power Query for optimal refresh and zero circular dependencies.
+1. Keep the project folder and `Data\big_data_retail_sales_data.csv` together. The default `DataFilePath` parameter points to `C:\RetailSalesAnalytics\Data\big_data_retail_sales_data.csv`. If you move the project, update that parameter in Power BI Desktop under **Home > Transform data > Manage parameters**.
+2. Open `RetailSalesAnalytics.pbip` in Power BI Desktop.
+3. Refresh the model to load the CSV and populate the report.
 
-## Power Query cleaning (editable parameters)
-1. Trim text; remove duplicate Transaction IDs (first row kept).
-2. Remove rows with age > MaxValidAge (100), quantity > MaxValidQuantity (50) or days_to_ship > MaxValidDaysToShip (30).
-3. Add Source System (TXN Feed / ORD Feed) and a natural Product Key (product_id is reused for different products in the file).
-4. Customer table recalculates orders, lifetime sales/profit, repeat flag and CLV tier (percentile parameters) from the cleaned rows.
-The Data Notes page shows the live cleaning log.
+The PBIP contains the report and semantic model definitions; it does not include a portable copy of the loaded model data. The CSV is the model's source.
 
-## Expected headline values (cleaned data, computed independently in Python)
-Rows 12,034 | Net Sales 203,534,091.97 | Profit 11,311,110.53 | Margin 5.56% | Customers 11,947 | Return rate 7.62%
-Repeat customers 86 (0.72%) | High/Medium/Low CLV customers 2,391 / 3,583 / 5,973 | Weekend sales share 27.85%
+## Project layout
+
+- `RetailSalesAnalytics.pbip` — project entry point.
+- `RetailSalesAnalytics.Report/definition/` — report definition in PBIR format, including the 14 report pages.
+- `RetailSalesAnalytics.Report/StaticResources/RegisteredResources/RetailPulseTheme.json` — report theme.
+- `RetailSalesAnalytics.SemanticModel/definition/` — semantic model in TMDL format.
+- `Data/big_data_retail_sales_data.csv` — source dataset.
+
+## Data preparation
+
+The Power Query definitions are in `RetailSalesAnalytics.SemanticModel/definition/expressions.tmdl`:
+
+- `Raw_Sales` reads the CSV using the `DataFilePath` parameter and assigns column types.
+- `Clean_Sales` trims selected text fields, keeps the first row for each transaction ID, filters invalid ages, quantities, and shipping times, labels TXN/ORD source feeds, and creates a product key from category, subcategory, and product name.
+- `DataQuality` records the source, duplicate, invalid-row, loaded-row, and reused-customer-ID counts for the **Data Notes** page.
+- The `Customer` table is grouped from cleaned sales. It derives order counts, lifetime sales and profit, first and last order dates, purchase frequency, CLV tier, and a profile check for IDs used with multiple customer names.
+
+Adjustable parameters include `MaxValidAge` (100), `MaxValidQuantity` (50), `MaxValidDaysToShip` (30), `ClvHighPercentile` (0.8), and `ClvMediumPercentile` (0.5). Age must also be at least 18, quantity at least 1, and days to ship at least 0.
+
+## Model and report
+
+The semantic model uses `Sales` as its fact table, with many-to-one relationships to `Date` (order date), `Store` (store name), `Product` (natural product key), and `Customer` (customer ID). The `_Measures` table contains 70 DAX measures. Sort columns support report categories such as age group, discount tier, shipping speed, order status, purchase frequency, and CLV tier.
+
+Report pages:
+
+1. Customer Behavior and Segmentation
+2. Product and Sales Performance
+3. Discount and Profitability Analysis
+4. Store and Regional Performance
+5. Delivery and Customer Satisfaction
+6. Return Pattern Analysis
+7. Sales Trend and Seasonality
+8. Customer Lifetime Value Analysis
+9. Cost Analysis
+10. Order Status Analysis
+11. Payment Method and Transaction Behavior
+12. Customer Retention and Repeat Purchase
+13. Data Notes
+14. Executive Overview
